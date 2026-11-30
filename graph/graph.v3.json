@@ -764,7 +764,7 @@
           "quote": "Dairy units [Handling and processing milk/ milk products"
         }
       ],
-      "note": "Table note: registration for petty milkmen and milk vendors; licence for the rest by the turnover bands."
+      "note": "Table note: registration for petty milkmen and milk vendors; license for the rest by the turnover bands."
     },
     {
       "id": "oil",
@@ -880,14 +880,14 @@
         "fee": 5000
       },
       "manufacturing": true,
-      "desc": "Milling grains, cereals or pulses. The table puts all such units under a State Licence with no turnover limit.",
+      "desc": "Milling grains, cereals or pulses. The table puts all such units under a State License with no turnover limit.",
       "sources": [
         {
           "page": 2,
           "quote": "Pulses Milling units"
         }
       ],
-      "note": "Reading of the table: 'All Grains, Cereals, Pulses Milling units without any limit on turnover threshold' sits in the State Licence row. Expert to confirm small units."
+      "note": "Reading of the table: 'All Grains, Cereals, Pulses Milling units without any limit on turnover threshold' sits in the State License row. Expert to confirm small units."
     },
     {
       "id": "packaged_water",
@@ -1007,7 +1007,7 @@
       "docs": [
         "product_approval"
       ],
-      "desc": "Foods or ingredients with no standard in any regulation (novel foods). Needs product approval from FSSAI HQ before the licence.",
+      "desc": "Foods or ingredients with no standard in any regulation (novel foods). Needs product approval from FSSAI HQ before the license.",
       "sources": [
         {
           "page": 3,
@@ -3327,7 +3327,7 @@
       "reasons": [
         "What you described is not a food business under the FSS Act, so FSSAI approval is not required."
       ],
-      "guidance": "If you start selling, serving, making, storing or transporting food for others, you will need FSSAI registration or a licence."
+      "guidance": "If you start selling, serving, making, storing or transporting food for others, you will need FSSAI registration or a license."
     },
     {
       "id": "outcome-deemed",
@@ -3391,7 +3391,7 @@
         "fixed": "central",
         "fee": 7500
       },
-      "text": "Food businesses at airports and seaports need a Central Licence, whatever their turnover.",
+      "text": "Food businesses at airports and seaports need a Central License, whatever their turnover.",
       "sources": [
         {
           "page": 8,
@@ -3507,7 +3507,7 @@
           "quote": "Food Business Operators having food business activities in two or"
         }
       ],
-      "text": "You operate in more than one state, so you also declare one head / registered office, which needs its own Central Licence."
+      "text": "You operate in more than one state, so you also declare one head / registered office, which needs its own Central License."
     },
     {
       "id": "task-more-premises",
@@ -3524,7 +3524,7 @@
       },
       "offer": "another_premises",
       "label": "Add another premises",
-      "text": "Each place of business needs its own registration or licence. We start with this one; add the others one by one."
+      "text": "Each place of business needs its own registration or license. We start with this one; add the others one by one."
     },
     {
       "id": "note-airport-route",
@@ -3560,7 +3560,7 @@
           "novel"
         ]
       },
-      "text": "Non-specified (novel) foods need product approval from FSSAI HQ before you apply for the licence."
+      "text": "Non-specified (novel) foods need product approval from FSSAI HQ before you apply for the license."
     }
   ],
   "verdict": {
@@ -3575,11 +3575,11 @@
         "form": "A"
       },
       "state": {
-        "name": "State Licence",
+        "name": "State License",
         "form": "B"
       },
       "central": {
-        "name": "Central Licence",
+        "name": "Central License",
         "form": "B"
       }
     },
@@ -3736,7 +3736,7 @@
         "composition": "Composition of each product in the prescribed format (on letterhead)",
         "product_approval": "Product approval from FSSAI HQ for each product",
         "pesticide_report": "Pesticide residue report of the water used, with source of raw water and treatment plan",
-        "dae_licence": "Licence from the Department of Atomic Energy",
+        "dae_licence": "License from the Department of Atomic Energy",
         "radiation_declaration": "Self-declaration to comply with the Atomic Energy (Radiation Processing of Food and Allied Products) Rules, 2012 (on letterhead)",
         "direct_selling_agreement": "Copy of the agreement with the direct selling entity"
       },
@@ -4086,7 +4086,7 @@
     },
     {
       "id": "fixed-central-honoured",
-      "text": "a Central-only kind of business got a lower licence",
+      "text": "a Central-only kind of business got a lower license",
       "verdict": true,
       "never": {
         "all": [
@@ -4170,7 +4170,7 @@
     },
     {
       "id": "canteen-never-central",
-      "text": "a club or canteen alone got a Central Licence",
+      "text": "a club or canteen alone got a Central License",
       "verdict": true,
       "never": {
         "all": [

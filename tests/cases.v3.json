@@ -2,7 +2,7 @@
   "note": "Scenario cases for graph v2. `answers` maps question id → tap (option ids, a single id, or states). The runner answers only the questions the automaton asks and fails if it asks one that has no answer here, or never asks one that has. `portal` records what the live portal says today, where it differs.",
   "cases": [
     {
-      "name": "small caterer needs a State Licence (no Registration band)",
+      "name": "small caterer needs a State License (no Registration band)",
       "portal": "FSSAI Registration, ₹100",
       "answers": {
         "activity": [
@@ -52,8 +52,8 @@
       }
     },
     {
-      "name": "mid-size restaurant: State Licence at ₹5,000",
-      "portal": "State Licence, ₹2,000",
+      "name": "mid-size restaurant: State License at ₹5,000",
+      "portal": "State License, ₹2,000",
       "answers": {
         "activity": [
           "cook"
@@ -240,7 +240,7 @@
     },
     {
       "name": "very large canteen stays State (no Central band)",
-      "portal": "Central Licence",
+      "portal": "Central License",
       "answers": {
         "activity": [
           "cook"
@@ -355,7 +355,7 @@
     },
     {
       "name": "small railway-station restaurant: Central Registration ₹100",
-      "portal": "Central Licence",
+      "portal": "Central License",
       "answers": {
         "activity": [
           "cook"
@@ -377,7 +377,7 @@
       }
     },
     {
-      "name": "mid-size railway-station restaurant: Central Licence at ₹2,000",
+      "name": "mid-size railway-station restaurant: Central License at ₹2,000",
       "answers": {
         "activity": [
           "cook"
@@ -469,7 +469,7 @@
       }
     },
     {
-      "name": "small flour mill: State Licence whatever the turnover",
+      "name": "small flour mill: State License whatever the turnover",
       "portal": "FSSAI Registration",
       "answers": {
         "activity": [
@@ -521,7 +521,7 @@
     },
     {
       "name": "multi-state restaurant chain: this outlet by its own turnover, plus a Central head-office task",
-      "portal": "Central Licence for everything",
+      "portal": "Central License for everything",
       "answers": {
         "activity": [
           "cook"
@@ -548,7 +548,7 @@
       }
     },
     {
-      "name": "not sure what kind of manufacturing: likely licence plus expert",
+      "name": "not sure what kind of manufacturing: likely license plus expert",
       "answers": {
         "activity": [
           "make"

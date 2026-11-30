@@ -1,5 +1,5 @@
 // The verdict (DESIGN.md §3.3): fixed code that reads only facts and graph edges. No model is involved.
-//   1. not food  2. deemed (+ opt-in)  3. forced licences  4. thresholds  5. highest of 3 and 4  6. notes
+//   1. not food  2. deemed (+ opt-in)  3. forced licenses  4. thresholds  5. highest of 3 and 4  6. notes
 // Every result carries its trail (the edges that fired) and `provisional` when any of them is not expert-reviewed.
 // For v1 the returned shape matches the portal's eligibilityFromFacts(), plus trail / provisional / expert_option.
 import { makeEvaluator } from './conditions.js'
@@ -57,7 +57,7 @@ export function createVerdict(graph) {
           reasons: [...reasons, ...V.forcedReasons.map((s) => s.replace('{to}', name(top)).replace('{labels}', labels))],
           effectiveDate: V.effectiveDate,
         }
-        // A threshold above the forced licence would still win (Central beats State beats Registration).
+        // A threshold above the forced license would still win (Central beats State beats Registration).
         const higher = bands.filter((b) => rank(b.band.to) > rank(top))
         if (higher.length) {
           const b = higher.reduce((a, x) => (rank(x.band.to) > rank(a.band.to) ? x : a))
@@ -80,10 +80,10 @@ export function createVerdict(graph) {
     return done(result)
   }
 
-  /** 'A' (registration), 'B' (state/central licence) or null (nothing to file). */
+  /** 'A' (registration), 'B' (state/central license) or null (nothing to file). */
   const formKind = (e) => (!e?.licence ? null : e.licence === name('registration') ? 'A' : 'B')
 
-  /** The licence id ('registration' | 'state' | 'central') behind a verdict, or null. */
+  /** The license id ('registration' | 'state' | 'central') behind a verdict, or null. */
   const licenceId = (e) => Object.keys(V.licences).find((k) => V.licences[k] === e?.licence) || null
 
   const licenceNames = () => Object.values(V.licences)

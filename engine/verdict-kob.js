@@ -1,8 +1,8 @@
 // Verdict model "kob" (graph v2): licensing by FoSCoS Kind of Business (DESIGN.md §3.3).
 //   1. not food → nothing to file   2. deemed street vendor (+ opt-in)
 //   3. for each kind of business the user matched: a place rule (airport, railway, central government) if one
-//      applies, otherwise the concept's own rule, inherited through `is_a` — a fixed licence or turnover bands
-//   4. the highest licence wins (graph `rank`), with its annual fee
+//      applies, otherwise the concept's own rule, inherited through `is_a` — a fixed license or turnover bands
+//   4. the highest license wins (graph `rank`), with its annual fee
 //   5. tasks (head office, more premises), notes, and the documents to upload
 // Anything the rules cannot place becomes a handover reason: the likely result is still shown, with an expert option.
 import { makeEvaluator } from './conditions.js'
@@ -17,7 +17,7 @@ export function createKobVerdict(graph) {
   const rank = (id) => V.rank.indexOf(id)
   const name = (id) => V.licences[id]?.name ?? null
 
-  /** The nearest concept (itself first, then up the is_a chain, breadth first) that carries a licence rule. */
+  /** The nearest concept (itself first, then up the is_a chain, breadth first) that carries a license rule. */
   function licensed(id) {
     const queue = [id]
     const seen = new Set()
@@ -51,11 +51,11 @@ export function createKobVerdict(graph) {
     return lo == null ? 'any turnover' : `turnover above ₹${fmt(lo)} crore`
   }
 
-  /** Evaluate a licence rule. Returns { to, fee, basis } or { handover }; records facts it needed but lacked. */
+  /** Evaluate a license rule. Returns { to, fee, basis } or { handover }; records facts it needed but lacked. */
   function evalRule(rule, f, missing) {
     if (rule.cases) {
       const hit = rule.cases.find((c) => ev(c.when, f))
-      return hit ? evalRule(hit, f, missing) : { handover: 'No licence rule matched.' }
+      return hit ? evalRule(hit, f, missing) : { handover: 'No license rule matched.' }
     }
     if (rule.fixed) return { to: rule.fixed, fee: rule.fee ?? null, basis: 'whatever the turnover' }
     if (rule.bands) {
@@ -70,13 +70,13 @@ export function createKobVerdict(graph) {
       if (band.handover) return { handover: band.handover, bands: rule.bands, assumed }
       return { to: band.to, fee: band.fee ?? null, basis: bandText(set, band), bands: rule.bands, assumed }
     }
-    return { handover: 'No licence rule.' }
+    return { handover: 'No license rule.' }
   }
 
   /**
-   * Licence for one kind of business. A place rule (airport, railway, central government) and the concept's own
-   * rule both apply and the higher licence wins, so a place never lowers a Central-only kind of business; on a
-   * tie the place rule wins, because its fee is specific to that place (e.g. ₹2,000 railway Central Licence).
+   * License for one kind of business. A place rule (airport, railway, central government) and the concept's own
+   * rule both apply and the higher license wins, so a place never lowers a Central-only kind of business; on a
+   * tie the place rule wins, because its fee is specific to that place (e.g. ₹2,000 railway Central License).
    */
   function forConcept(id, f, missing) {
     const c = concepts.get(id)
@@ -87,7 +87,7 @@ export function createKobVerdict(graph) {
     const own = owner ? { via: `concept:${owner.id}`, ...evalRule(owner.licence, f, missing) } : null
     const atPlace = place ? { via: place.id, ...evalRule(place.licence, f, missing), text: place.text } : null
     if (atPlace && (!own?.to || rank(atPlace.to) >= rank(own.to))) return { ...out, ...atPlace }
-    if (!own) return { ...out, handover: `No licence rule for ${out.label}.` }
+    if (!own) return { ...out, handover: `No license rule for ${out.label}.` }
     const uncovered = !place && placeRules.find((e) => e.otherwise)
     return { ...out, ...own, ...(uncovered && !own.handover ? { handover: uncovered.otherwise, likely: true } : {}) }
   }
@@ -176,7 +176,7 @@ export function createKobVerdict(graph) {
 
   /** Does the verdict depend on this fact? (It would be missing if the fact were unknown.) */
   // Would the answer to `key` change the result? The verdict is re-run with the fact at every band boundary
-  // (and above the highest); the fact is needed only if the licence, fee, outcome or handover differs.
+  // (and above the highest); the fact is needed only if the license, fee, outcome or handover differs.
   // The automaton asks this for every question on every step, so answers are cached by facts.
   const probes = [...new Set(Object.values(V.bandSets).flat().map((b) => b.lte).filter((x) => x != null))].sort((a, b) => a - b)
   probes.unshift(0)

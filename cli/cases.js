@@ -31,7 +31,7 @@ export function runCase(E, c) {
   for (const id of Object.keys(c.answers)) if (!asked.includes(id)) problems.push(`never asked "${id}"`)
   for (const id of x.not_asked || []) if (asked.includes(id)) problems.push(`asked "${id}", which should not be needed`)
   if ('outcome' in x && v.outcome !== x.outcome) problems.push(`outcome ${v.outcome}, expected ${x.outcome}`)
-  if ('licence_id' in x && E.licenceId(v) !== x.licence_id) problems.push(`licence ${E.licenceId(v)}, expected ${x.licence_id}`)
+  if ('licence_id' in x && E.licenceId(v) !== x.licence_id) problems.push(`license ${E.licenceId(v)}, expected ${x.licence_id}`)
   if ('fee' in x && v.fee !== x.fee) problems.push(`fee ${v.fee}, expected ${x.fee}`)
   if ('handover' in x && !!(v.handover || []).length !== x.handover) problems.push(`handover ${JSON.stringify(v.handover)}, expected ${x.handover ? 'some' : 'none'}`)
   for (const d of x.documents || []) if (!(v.documents || []).some((doc) => doc.id === d)) problems.push(`document "${d}" missing`)
